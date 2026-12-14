@@ -1,0 +1,15 @@
+.tools/
+web/node_modules/
+web/dist/
+/bin/
+/dist/
+*.db
+*.db-wal
+*.db-shm
+.env*
+deploy/nook.env
+*.env
+!*.env.example
+# Live data must never live in the repository, but if it does, keep it out of git.
+data/
+deploy/data/

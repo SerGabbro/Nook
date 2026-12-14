@@ -1,0 +1,77 @@
+/* Design tokens (brand of the icon: blue to violet on navy).
+   Components use only these. */
+:root {
+  --bg: #f7f7f9;
+  --sidebar: #f1f1f4;
+  --surface: #ffffff;
+  --surface-2: #f2f2f5;
+  --border: #e6e6eb;
+  --border-strong: #d6d6de;
+  --text: #0e0f14;
+  --muted: #61626e;
+  /* The middle of the logo's blue-to-violet. White on it is 5.4:1. */
+  --accent-base: #4b55e8;
+  --accent: var(--accent-base);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --on-accent: #ffffff;
+  --brand-a: #3b82f6;
+  --brand-b: #6a5cff;
+  --brand-gradient: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  --danger: #dc2626;
+  --success: #15803d;
+  --warning: #b45309;
+
+  --type-folder: var(--accent);
+  --type-image: #db2777;
+  --type-video: #ea580c;
+  --type-pdf: #dc2626;
+  --type-sheet: #16a34a;
+  --type-archive: #a16207;
+  --type-text: #2563eb;
+
+  --radius-s: 7px;
+  --radius: 10px;
+  --radius-l: 14px;
+  --radius-xl: 18px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --title-size: 22px;
+  --shadow-sm: 0 1px 2px rgb(16 18 40 / 0.04), 0 1px 1px rgb(16 18 40 / 0.03);
+  --shadow-float: 0 12px 32px rgb(16 18 40 / 0.12), 0 2px 6px rgb(16 18 40 / 0.06);
+  --transition: 150ms ease;
+
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  /* A whisper of the logo's navy in the greys. */
+  --bg: #0a0b10;
+  --sidebar: #0d0e14;
+  --surface: #12131a;
+  --surface-2: #1a1b24;
+  --border: #23242f;
+  --border-strong: #31323f;
+  --text: #ececf1;
+  --muted: #9a9bab;
+  --accent: color-mix(in srgb, var(--accent-base) 58%, white);
+  /* 20%, not 24%: at 24% accent text on this tint
+     (the selected sidebar item, badges) falls just under WCAG AA (4.4:1). */
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --on-accent: #0a0b10;
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-float: 0 16px 40px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}

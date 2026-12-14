@@ -1,0 +1,13 @@
+.git
+.tools
+web/node_modules
+web/dist
+bin
+dist
+data
+*.db
+*.db-wal
+*.db-shm
+.env*
+deploy/nook.env
+deploy/data

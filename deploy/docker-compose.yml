@@ -1,0 +1,17 @@
+# Nook on a Raspberry Pi. Tailscale runs on the host, not in a container.
+services:
+  nook:
+    image: nook:latest
+    build: ..                     # `docker compose build` makes the image from this repository
+    container_name: nook
+    restart: unless-stopped
+    network_mode: host            # sees real Tailscale client IPs; no Docker iptables surprises
+    env_file: nook.env
+    volumes:
+      - /srv/nook:/data           # on the SSD, outside the repository: see docs/install.md step 2
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 200
